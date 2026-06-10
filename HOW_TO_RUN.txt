@@ -1,0 +1,119 @@
+================================================================================
+  ROBUST MULTIMODAL DRIVER DROWSINESS PREDICTION SYSTEM
+  How to Run the Project
+================================================================================
+
+STEP 1: PUT YOUR VIDEO IN THE VIDEOS FOLDER
+--------------------------------------------
+1. Copy your driving video file (MP4, AVI, etc.) into this folder:
+
+   videos\
+
+   Example: videos\my_drive.mp4
+
+
+STEP 2: OPEN TERMINAL IN PROJECT FOLDER
+---------------------------------------
+1. Press Windows key, type "PowerShell" or "Command Prompt", open it.
+2. Go to the project folder:
+
+   cd "c:\Users\sarwe\OneDrive\Pictures\문서\Robust Multimodal Driver Drowsiness Prediction"
+
+
+STEP 3: SET UP PYTHON (FIRST TIME ONLY)
+---------------------------------------
+Run these commands once:
+
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+
+Wait until installation finishes (may take several minutes).
+
+
+STEP 4: ACTIVATE VIRTUAL ENVIRONMENT (EVERY TIME)
+------------------------------------------------
+Before running the project, always activate the environment:
+
+   venv\Scripts\activate
+
+You should see (venv) at the start of your command line.
+
+
+STEP 5: RUN THE PROJECT ON YOUR VIDEO
+-------------------------------------
+Replace "my_drive.mp4" with your actual video file name:
+
+   python -m src.main --video my_drive.mp4
+
+OR:
+
+   python -m src.main --video videos\my_drive.mp4
+
+A window will open showing:
+  - Face detection box
+  - Eye and mouth landmarks
+  - EAR and MAR values
+  - Blink and yawn counts
+  - Head pose direction
+  - Drowsiness level (Normal, Mild, Moderate, Severe)
+
+Press Q or Esc to close the window and stop.
+
+
+STEP 6 (OPTIONAL): SAVE PROCESSED VIDEO TO OUTPUTS FOLDER
+---------------------------------------------------------
+   python -m src.main --video my_drive.mp4 --save outputs\result.mp4
+
+The annotated video will be saved in the outputs\ folder.
+
+
+STEP 7 (OPTIONAL): USE WEBCAM INSTEAD OF VIDEO FILE
+---------------------------------------------------
+   python -m src.main --camera 0
+
+Use 0 for default webcam. Press Q or Esc to quit.
+
+
+QUICK REFERENCE (AFTER FIRST SETUP)
+-----------------------------------
+Every time you run the project:
+
+   cd "c:\Users\sarwe\OneDrive\Pictures\문서\Robust Multimodal Driver Drowsiness Prediction"
+   venv\Scripts\activate
+   python -m src.main --video YOUR_VIDEO_NAME.mp4
+
+
+TROUBLESHOOTING
+---------------
+Problem: "Video not found"
+  -> Check the file is inside videos\ folder
+  -> Use the correct file name (including .mp4 extension)
+
+Problem: "No module named ..."
+  -> Run: pip install -r requirements.txt
+  -> Make sure venv is activated: venv\Scripts\activate
+
+Problem: Window opens but no face detected
+  -> Use a video with clear, front-facing driver face
+  -> Improve lighting in the video
+
+Problem: python is not recognized
+  -> Install Python 3.9+ from https://www.python.org
+  -> During install, check "Add Python to PATH"
+
+
+PROJECT FOLDERS
+---------------
+videos\     - Put your input driving videos here
+outputs\    - Saved processed videos and alarm sound
+models\     - Optional AI model weights (YOLO, LSTM)
+dataset\    - For future training data
+src\        - Source code (do not delete)
+
+
+FOR MORE DETAILS
+----------------
+See README.md in this folder.
+
+================================================================================
